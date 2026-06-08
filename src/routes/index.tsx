@@ -30,7 +30,7 @@ type Chapter = {
 
 const chapters: Chapter[] = [
   {
-    kicker: "Chapter 02 — The house",
+    kicker: "The house",
     title: "Six rooms.",
     italic: "One household.",
     body: "Not a wing. Not a floor. A house, with a kitchen that smells like dinner and a hallway that catches the afternoon sun. Six residents means our caregivers know everyone — songs you hum, the way you take your coffee, the photograph on your nightstand.",
