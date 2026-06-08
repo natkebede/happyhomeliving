@@ -30,7 +30,7 @@ type Chapter = {
 
 const chapters: Chapter[] = [
   {
-    kicker: "Chapter 02 — The house",
+    kicker: "The house",
     title: "Six rooms.",
     italic: "One household.",
     body: "Not a wing. Not a floor. A house, with a kitchen that smells like dinner and a hallway that catches the afternoon sun. Six residents means our caregivers know everyone — songs you hum, the way you take your coffee, the photograph on your nightstand.",
@@ -43,7 +43,7 @@ const chapters: Chapter[] = [
     ],
   },
   {
-    kicker: "Chapter 03 — Private rooms",
+    kicker: "Private rooms",
     title: "Your own light,",
     italic: "your own window.",
     body: "Bright, personal bedrooms with room for your pictures, your blanket, your books. Mornings begin softly — sunlight through the blinds, a familiar voice asking how you slept.",
@@ -51,7 +51,7 @@ const chapters: Chapter[] = [
     alt: "A private resident bedroom",
   },
   {
-    kicker: "Chapter 04 — The kitchen",
+    kicker: "The kitchen",
     title: "Three meals,",
     italic: "cooked at home.",
     body: "Breakfast, lunch, dinner — plus snacks. Made in our kitchen, eaten around our table. The smell of garlic in the afternoon. A pot of coffee that's always on.",
@@ -59,7 +59,7 @@ const chapters: Chapter[] = [
     alt: "Full kitchen with stainless appliances",
   },
   {
-    kicker: "Chapter 05 — Daily comfort",
+    kicker: "Daily comfort",
     title: "Accessible by design,",
     italic: "calm by nature.",
     body: "Walk-in showers, wide doorways, grab bars where you need them — quietly designed so the help is there before you have to ask.",
@@ -67,7 +67,7 @@ const chapters: Chapter[] = [
     alt: "Accessible walk-in shower bathroom",
   },
   {
-    kicker: "Chapter 06 — The table",
+    kicker: "The table",
     title: "Meals shared,",
     italic: "stories swapped.",
     body: "The dining table is the heart of the house. Conversation, laughter, the occasional argument over the last roll. Days with shape, and people to share them with.",
@@ -113,7 +113,7 @@ function Index() {
         <div className="absolute inset-0 flex items-end">
           <div className="mx-auto w-full max-w-7xl px-6 pb-16 md:pb-24">
             <p className="text-[11px] uppercase tracking-[0.3em] text-foreground/80">
-              Chapter 01 · Modesto, California
+              Modesto, California
             </p>
             <h1 className="mt-6 font-display text-[14vw] leading-[0.85] md:text-[10vw]">
               A small home
