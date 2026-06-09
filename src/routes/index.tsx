@@ -123,7 +123,7 @@ function Index() {
             </h1>
             <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
               <p className="max-w-md text-sm text-foreground/80 sm:text-base">
-                Six private rooms. Home-cooked meals. Caregivers who learn your story.
+                Six private rooms. Home-cooked meals. Personalized care from a dedicated team.
               </p>
               <div className="flex gap-3">
                 <a href="#visit" className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
