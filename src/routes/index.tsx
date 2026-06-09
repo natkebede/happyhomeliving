@@ -33,7 +33,7 @@ const chapters: Chapter[] = [
     kicker: "The house",
     title: "Six rooms.",
     italic: "One household.",
-    body: "Not a wing. Not a floor. A house, with a kitchen that smells like dinner and a hallway that catches the afternoon sun. Six residents means our caregivers know everyone — songs you hum, the way you take your coffee, the photograph on your nightstand.",
+    body: "A true residential home with six private rooms. Our caregivers know every resident personally, attending to individual routines and preferences.",
     img: careMoment,
     alt: "A caregiver sharing a quiet moment with a resident",
     meta: [
@@ -46,7 +46,7 @@ const chapters: Chapter[] = [
     kicker: "Private rooms",
     title: "Your own light,",
     italic: "your own window.",
-    body: "Bright, personal bedrooms with room for your pictures, your blanket, your books. Mornings begin softly — sunlight through the blinds, a familiar voice asking how you slept.",
+    body: "Bright, personal bedrooms designed for comfort and dignity, with space for the belongings that make a room feel like home.",
     img: roomBedroom,
     alt: "A private resident bedroom",
   },
@@ -54,7 +54,7 @@ const chapters: Chapter[] = [
     kicker: "The kitchen",
     title: "Three meals,",
     italic: "cooked at home.",
-    body: "Breakfast, lunch, dinner — plus snacks. Made in our kitchen, eaten around our table. The smell of garlic in the afternoon. A pot of coffee that's always on.",
+    body: "Fresh, home-cooked breakfast, lunch, and dinner, plus snacks. Prepared on-site daily and served family-style.",
     img: roomKitchen,
     alt: "Full kitchen with stainless appliances",
   },
@@ -62,7 +62,7 @@ const chapters: Chapter[] = [
     kicker: "Daily comfort",
     title: "Accessible by design,",
     italic: "calm by nature.",
-    body: "Walk-in showers, wide doorways, grab bars where you need them — quietly designed so the help is there before you have to ask.",
+    body: "Walk-in showers, wide doorways, and grab bars are integrated throughout. Thoughtful accessibility without a clinical feel.",
     img: roomBath,
     alt: "Accessible walk-in shower bathroom",
   },
@@ -70,7 +70,7 @@ const chapters: Chapter[] = [
     kicker: "The table",
     title: "Meals shared,",
     italic: "stories swapped.",
-    body: "The dining table is the heart of the house. Conversation, laughter, the occasional argument over the last roll. Days with shape, and people to share them with.",
+    body: "The dining room is the heart of the home, where residents gather each day for meals, conversation, and companionship.",
     img: roomDining,
     alt: "Dining area where residents share meals",
   },
@@ -123,7 +123,7 @@ function Index() {
             </h1>
             <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
               <p className="max-w-md text-sm text-foreground/80 sm:text-base">
-                Six private rooms. Home-cooked meals. Caregivers who learn your story.
+                Six private rooms. Home-cooked meals. Personalized care from a dedicated team.
               </p>
               <div className="flex gap-3">
                 <a href="#visit" className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
@@ -251,7 +251,7 @@ function Index() {
             <span className="italic text-accent">feels like home.</span>
           </h2>
           <p className="mt-8 max-w-xl text-foreground/80">
-            Tours are warm, unhurried, and free. Stop by, meet the team, and have a cup of tea.
+            Tours are private and complimentary. We invite you to visit, meet our team, and experience the home firsthand.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href="tel:+12095730177" className="rounded-full bg-primary px-7 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
