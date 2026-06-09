@@ -251,7 +251,7 @@ function Index() {
             <span className="italic text-accent">feels like home.</span>
           </h2>
           <p className="mt-8 max-w-xl text-foreground/80">
-            Tours are warm, unhurried, and free. Stop by, meet the team, and have a cup of tea.
+            Tours are private and complimentary. We invite you to visit, meet our team, and experience the home firsthand.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href="tel:+12095730177" className="rounded-full bg-primary px-7 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
