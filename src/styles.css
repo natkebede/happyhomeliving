@@ -37,7 +37,7 @@
   --radius: 0.625rem;
 
   /* Warm yellow palette */
-  --background: oklch(0.45 0.12 50);           /* espresso to match primary button */
+  --background: oklch(0.55 0.12 50);           /* lighter espresso */
   --foreground: oklch(0.97 0.04 92);           /* warm cream */
   --card: oklch(0.97 0.06 92);
   --card-foreground: oklch(0.22 0.04 60);
