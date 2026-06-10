@@ -37,7 +37,7 @@
   --radius: 0.625rem;
 
   /* Warm yellow palette */
-  --background: oklch(0.87 0.11 88);           /* deeper warm amber-yellow */
+  --background: oklch(0.80 0.13 85);           /* deeper warm amber-yellow */
   --foreground: oklch(0.22 0.04 60);           /* deep warm brown */
   --card: oklch(0.97 0.06 92);
   --card-foreground: oklch(0.22 0.04 60);
