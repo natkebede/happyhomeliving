@@ -36,26 +36,26 @@
 :root {
   --radius: 0.625rem;
 
-  /* Dark blue palette */
-  --background: oklch(0.18 0.05 255);          /* deep navy */
-  --foreground: oklch(0.96 0.01 240);          /* near-white */
-  --card: oklch(0.22 0.055 256);
-  --card-foreground: oklch(0.96 0.01 240);
-  --popover: oklch(0.22 0.055 256);
-  --popover-foreground: oklch(0.96 0.01 240);
-  --primary: oklch(0.72 0.13 240);             /* sky blue accent */
-  --primary-foreground: oklch(0.15 0.05 255);
-  --secondary: oklch(0.28 0.06 256);
-  --secondary-foreground: oklch(0.96 0.01 240);
-  --muted: oklch(0.26 0.05 256);
-  --muted-foreground: oklch(0.72 0.04 245);
-  --accent: oklch(0.78 0.14 78);               /* warm amber accent for serif italics */
-  --accent-foreground: oklch(0.15 0.05 255);
-  --destructive: oklch(0.6 0.22 27);
+  /* Warm yellow palette */
+  --background: oklch(0.94 0.08 92);           /* warm buttery yellow */
+  --foreground: oklch(0.22 0.04 60);           /* deep warm brown */
+  --card: oklch(0.97 0.06 92);
+  --card-foreground: oklch(0.22 0.04 60);
+  --popover: oklch(0.97 0.06 92);
+  --popover-foreground: oklch(0.22 0.04 60);
+  --primary: oklch(0.45 0.12 50);              /* rich espresso */
+  --primary-foreground: oklch(0.97 0.04 92);
+  --secondary: oklch(0.9 0.09 90);
+  --secondary-foreground: oklch(0.22 0.04 60);
+  --muted: oklch(0.9 0.07 90);
+  --muted-foreground: oklch(0.42 0.05 60);
+  --accent: oklch(0.55 0.18 35);               /* warm terracotta italic accent */
+  --accent-foreground: oklch(0.97 0.04 92);
+  --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.32 0.05 256);
-  --input: oklch(0.32 0.05 256);
-  --ring: oklch(0.72 0.13 240);
+  --border: oklch(0.82 0.08 88);
+  --input: oklch(0.82 0.08 88);
+  --ring: oklch(0.55 0.18 35);
 }
 
 @layer base {
