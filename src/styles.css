@@ -61,7 +61,12 @@
 @layer base {
   * { border-color: var(--color-border); }
   /* Larger base size for senior readability — all rem-based type scales up */
-  html { scroll-behavior: smooth; font-size: 18px; }
+  html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+    /* keep anchored sections clear of the fixed header */
+    scroll-padding-top: 6rem;
+  }
   @media (min-width: 768px) { html { font-size: 19px; } }
   body {
     background-color: var(--color-background);
@@ -69,8 +74,17 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    /* guard against accidental horizontal scrolling on mobile */
+    overflow-x: hidden;
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; }
+
+  /* Visible keyboard focus for all interactive elements (WCAG 2.4.7) */
+  :where(a, button, [role="button"], input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
 }
 
 @layer utilities {

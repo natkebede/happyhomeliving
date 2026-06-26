@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Heart,
@@ -11,6 +12,8 @@ import {
   Clock,
   Sparkles,
   Flower2,
+  Menu,
+  X,
 } from "lucide-react";
 import {
   Accordion,
@@ -19,7 +22,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import heroHome from "@/assets/hero-home.jpg";
-import heroVideo from "@/assets/home.mov";
+import heroVideo from "@/assets/home.mp4";
 import careMoment from "@/assets/care-moment.jpg";
 import roomBedroom from "@/assets/room-bedroom.jpg";
 import roomKitchen from "@/assets/room-kitchen.jpg";
@@ -165,52 +168,122 @@ const faqs = [
 ];
 
 function Index() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Respect prefers-reduced-motion: hold the hero video on its poster frame (WCAG 2.2.2 / 2.3.3)
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => {
+      const v = videoRef.current;
+      if (!v) return;
+      if (reduce.matches) v.pause();
+      else void v.play().catch(() => {});
+    };
+    apply();
+    reduce.addEventListener("change", apply);
+    return () => reduce.removeEventListener("change", apply);
+  }, []);
+
   return (
     <div className="bg-background text-foreground">
+      {/* Skip link for keyboard / screen-reader users */}
+      <a
+        href="#main-content"
+        className="sr-only rounded-full bg-primary px-5 py-3 font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]"
+      >
+        Skip to main content
+      </a>
+
       {/* ---------- HEADER ---------- */}
       <header className="fixed inset-x-0 top-0 z-50">
-        <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-full border border-white/15 bg-foreground/20 px-5 py-2.5 backdrop-blur-md md:mt-4">
-          <a href="#top" className="flex items-center gap-2 font-display text-lg font-medium text-white">
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-primary-foreground">
-              <Heart className="h-3.5 w-3.5" />
-            </span>
-            Happy Home Living
-          </a>
-          <nav className="hidden gap-7 text-sm text-white/85 lg:flex">
-            {nav.map((l) => (
-              <a key={l.href} href={l.href} className="transition-colors hover:text-white">
-                {l.label}
+        <div className="mx-auto mt-3 max-w-6xl rounded-3xl border border-white/15 bg-foreground/30 px-4 py-2 backdrop-blur-md md:mt-4 md:rounded-full md:px-5 md:py-2.5">
+          <div className="flex items-center justify-between gap-3">
+            <a href="#top" className="flex min-h-11 items-center gap-2 font-display text-lg font-medium text-white">
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-primary-foreground">
+                <Heart className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              Happy Home Living
+            </a>
+
+            {/* Desktop nav */}
+            <nav aria-label="Primary" className="hidden gap-7 text-sm text-white/90 lg:flex">
+              {nav.map((l) => (
+                <a key={l.href} href={l.href} className="flex min-h-11 items-center transition-colors hover:text-white">
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-2">
+              <a
+                href="#visit"
+                className="hidden min-h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-foreground transition-transform hover:scale-[1.03] sm:flex"
+              >
+                Schedule a tour
               </a>
-            ))}
-          </nav>
-          <a
-            href="#visit"
-            className="rounded-full bg-white px-4 py-2 text-sm font-medium text-foreground transition-transform hover:scale-[1.03] md:px-5"
-          >
-            Schedule a tour
-          </a>
+              {/* Mobile menu toggle */}
+              <button
+                type="button"
+                onClick={() => setMenuOpen((o) => !o)}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                className="grid h-11 w-11 place-items-center rounded-full text-white transition-colors hover:bg-white/15 lg:hidden"
+              >
+                {menuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile menu panel */}
+          {menuOpen && (
+            <nav id="mobile-menu" aria-label="Mobile" className="mt-2 flex flex-col gap-1 border-t border-white/15 pt-2 lg:hidden">
+              {nav.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex min-h-12 items-center rounded-2xl px-3 text-base font-medium text-white transition-colors hover:bg-white/15"
+                >
+                  {l.label}
+                </a>
+              ))}
+              <a
+                href="#visit"
+                onClick={() => setMenuOpen(false)}
+                className="mt-1 flex min-h-12 items-center justify-center rounded-2xl bg-white px-3 text-base font-medium text-foreground"
+              >
+                Schedule a tour
+              </a>
+            </nav>
+          )}
         </div>
       </header>
 
+      <main id="main-content">
       {/* ---------- HERO ---------- */}
-      <section id="top" className="relative flex h-screen min-h-[640px] w-full items-end overflow-hidden">
+      <section id="top" aria-labelledby="hero-heading" className="relative flex h-[100svh] min-h-[600px] w-full items-end overflow-hidden">
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
+          preload="metadata"
           poster={heroHome}
-          aria-label="The Happy Home Living residence"
+          aria-hidden="true"
+          tabIndex={-1}
           className="absolute inset-0 h-full w-full object-cover"
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/45" />
         <div className="relative mx-auto w-full max-w-6xl px-6 pb-20 md:pb-28">
-          <p className="animate-rise text-sm font-medium uppercase tracking-[0.3em] text-white/80">
+          <p className="animate-rise text-sm font-medium uppercase tracking-[0.3em] text-white/90">
             Assisted Living · Modesto, California
           </p>
-          <h1 className="animate-rise mt-6 max-w-4xl font-display text-5xl font-medium leading-[1.05] text-white sm:text-6xl md:text-7xl">
+          <h1 id="hero-heading" className="animate-rise mt-6 max-w-4xl font-display text-4xl font-medium leading-[1.08] text-white sm:text-6xl md:text-7xl">
             A place where your parents
             <span className="italic"> feel truly at home.</span>
           </h1>
@@ -331,18 +404,18 @@ function Index() {
       <section id="life" className="bg-primary text-primary-foreground">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:py-32">
           <div>
-            <p className="text-sm font-medium uppercase tracking-[0.25em] text-accent">Daily life</p>
+            <p className="text-sm font-medium uppercase tracking-[0.25em] text-primary-foreground">Daily life</p>
             <h2 className="mt-5 font-display text-4xl font-medium leading-tight sm:text-5xl">
               Days full of warmth <span className="italic">and small joys.</span>
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-primary-foreground/80">
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-primary-foreground/90">
               Life here moves at a gentle, human pace — good food, good company, and the simple pleasures that make a day feel full.
             </p>
             <div className="mt-10 grid gap-7 sm:grid-cols-2">
               {activities.map((a) => (
                 <div key={a.title}>
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-accent">
-                    <a.icon className="h-5 w-5" />
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/20 text-primary-foreground">
+                    <a.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 font-display text-lg font-medium">{a.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-primary-foreground/75">{a.body}</p>
@@ -368,13 +441,18 @@ function Index() {
             </div>
             <div className="text-right">
               <p className="font-display text-5xl font-medium">5.0</p>
-              <p className="mt-1 text-sm text-muted-foreground">★★★★★ · Google reviews</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                <span aria-hidden="true">★★★★★</span>
+                <span className="sr-only">Rated 5 out of 5 stars,</span> · Google reviews
+              </p>
             </div>
           </div>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {testimonials.map((t) => (
               <figure key={t.who} className="flex flex-col rounded-3xl bg-card p-8 shadow-sm">
-                <div className="text-primary">★★★★★</div>
+                <div className="text-primary" role="img" aria-label="Rated 5 out of 5 stars">
+                  <span aria-hidden="true">★★★★★</span>
+                </div>
                 <blockquote className="mt-5 flex-1 text-lg leading-relaxed text-foreground/90">
                   “{t.body}”
                 </blockquote>
@@ -415,7 +493,7 @@ function Index() {
         <img src={heroHome} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-primary/85" />
         <div className="relative mx-auto max-w-3xl px-6 py-28 text-center text-primary-foreground md:py-36">
-          <p className="text-sm font-medium uppercase tracking-[0.25em] text-accent">Come visit</p>
+          <p className="text-sm font-medium uppercase tracking-[0.25em] text-primary-foreground">Come visit</p>
           <h2 className="mt-6 font-display text-4xl font-medium leading-tight sm:text-6xl">
             See if it feels like <span className="italic">home.</span>
           </h2>
@@ -446,19 +524,19 @@ function Index() {
             </p>
             <ul className="mt-10 space-y-5 text-base">
               <li className="flex items-center gap-4">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/30 text-primary">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/30 text-primary" aria-hidden="true">
                   <Phone className="h-5 w-5" />
                 </span>
-                <a href="tel:+12095550123" className="font-medium hover:text-primary">(209) 555-0123</a>
+                <a href="tel:+12095550123" className="inline-flex min-h-11 items-center font-medium hover:text-primary">(209) 555-0123</a>
               </li>
               <li className="flex items-center gap-4">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/30 text-primary">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/30 text-primary" aria-hidden="true">
                   <MapPin className="h-5 w-5" />
                 </span>
                 <span className="font-medium">Modesto, California</span>
               </li>
               <li className="flex items-center gap-4">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/30 text-primary">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/30 text-primary" aria-hidden="true">
                   <Clock className="h-5 w-5" />
                 </span>
                 <span className="font-medium">Tours daily · by appointment</span>
@@ -476,12 +554,13 @@ function Index() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* ---------- FOOTER ---------- */}
       <footer className="border-t border-border bg-secondary/40 py-12">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted-foreground md:flex-row">
           <a href="#top" className="flex items-center gap-2 font-display text-base text-foreground">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-primary text-primary-foreground">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-primary text-primary-foreground" aria-hidden="true">
               <Heart className="h-3 w-3" />
             </span>
             Happy Home Living
