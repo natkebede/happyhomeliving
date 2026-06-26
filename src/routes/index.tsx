@@ -197,7 +197,11 @@ function Index() {
 
       {/* ---------- HEADER ---------- */}
       <header className="fixed inset-x-0 top-0 z-50">
-        <div className="mx-auto mt-3 max-w-6xl rounded-3xl border border-white/15 bg-foreground/30 px-4 py-2 backdrop-blur-md md:mt-4 md:rounded-full md:px-5 md:py-2.5">
+        <div
+          className={`mx-auto mt-3 max-w-6xl rounded-3xl border border-white/15 px-4 py-2 backdrop-blur-md md:mt-4 md:px-5 md:py-2.5 ${
+            menuOpen ? "bg-foreground/80" : "bg-foreground/30 md:rounded-full"
+          }`}
+        >
           <div className="flex items-center justify-between gap-3">
             <a href="#top" className="flex min-h-11 items-center gap-2 font-display text-lg font-medium text-white">
               <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-primary-foreground">
@@ -263,14 +267,14 @@ function Index() {
 
       <main id="main-content">
       {/* ---------- HERO ---------- */}
-      <section id="top" aria-labelledby="hero-heading" className="relative flex h-[100svh] min-h-[600px] w-full items-end overflow-hidden">
+      <section id="top" aria-labelledby="hero-heading" className="relative flex min-h-[100svh] w-full items-end overflow-hidden">
         <video
           ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           poster={heroHome}
           aria-hidden="true"
           tabIndex={-1}
@@ -279,7 +283,7 @@ function Index() {
           <source src={heroVideo} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/45" />
-        <div className="relative mx-auto w-full max-w-6xl px-6 pb-20 md:pb-28">
+        <div className="relative mx-auto w-full max-w-6xl px-6 pt-28 pb-20 md:pt-32 md:pb-28">
           <p className="animate-rise text-sm font-medium uppercase tracking-[0.3em] text-white/90">
             Assisted Living · Modesto, California
           </p>
