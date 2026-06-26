@@ -28,43 +28,60 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-display: "Fraunces", Georgia, serif;
-  --font-script: "Caveat", "Brush Script MT", cursive;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 1rem;
 
-  /* Warm yellow palette */
-  --background: oklch(0.55 0.12 50);           /* lighter espresso */
-  --foreground: oklch(0.97 0.04 92);           /* warm cream */
-  --card: oklch(0.97 0.06 92);
-  --card-foreground: oklch(0.22 0.04 60);
-  --popover: oklch(0.97 0.06 92);
-  --popover-foreground: oklch(0.22 0.04 60);
-  --primary: oklch(0.45 0.12 50);              /* rich espresso */
-  --primary-foreground: oklch(0.97 0.04 92);
-  --secondary: oklch(0.9 0.09 90);
-  --secondary-foreground: oklch(0.22 0.04 60);
-  --muted: oklch(0.9 0.07 90);
-  --muted-foreground: oklch(0.42 0.05 60);
-  --accent: oklch(0.55 0.18 35);               /* warm terracotta italic accent */
-  --accent-foreground: oklch(0.97 0.04 92);
-  --destructive: oklch(0.55 0.22 27);
+  /* Warm, calm, premium palette — warm white, cream, beige, sage & forest green */
+  --background: oklch(0.985 0.006 95);         /* warm white */
+  --foreground: oklch(0.28 0.015 110);         /* soft warm near-black */
+  --card: oklch(1 0 0);                         /* clean white cards */
+  --card-foreground: oklch(0.28 0.015 110);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.28 0.015 110);
+  --primary: oklch(0.42 0.055 150);            /* forest green */
+  --primary-foreground: oklch(0.98 0.01 95);
+  --secondary: oklch(0.94 0.018 90);           /* soft beige */
+  --secondary-foreground: oklch(0.32 0.02 110);
+  --muted: oklch(0.955 0.014 88);              /* cream */
+  --muted-foreground: oklch(0.52 0.012 100);   /* warm gray */
+  --accent: oklch(0.74 0.045 150);             /* sage green */
+  --accent-foreground: oklch(0.30 0.04 150);
+  --destructive: oklch(0.55 0.18 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.82 0.08 88);
-  --input: oklch(0.82 0.08 88);
-  --ring: oklch(0.55 0.18 35);
+  --border: oklch(0.9 0.012 90);
+  --input: oklch(0.9 0.012 90);
+  --ring: oklch(0.42 0.055 150);
 }
 
 @layer base {
   * { border-color: var(--color-border); }
+  /* Larger base size for senior readability — all rem-based type scales up */
+  html { scroll-behavior: smooth; font-size: 18px; }
+  @media (min-width: 768px) { html { font-size: 19px; } }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; }
+}
+
+@layer utilities {
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-rise { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-rise { animation: none; }
 }
