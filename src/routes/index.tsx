@@ -328,7 +328,7 @@ function Index() {
                 <v.icon className="h-6 w-6" />
               </span>
               <h3 className="mt-5 font-display text-xl font-medium">{v.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.body}</p>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">{v.body}</p>
             </div>
           ))}
         </div>
@@ -355,7 +355,7 @@ function Index() {
                   <s.icon className="h-6 w-6" />
                 </span>
                 <h3 className="mt-5 font-display text-xl font-medium">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+                <p className="mt-3 text-base leading-relaxed text-muted-foreground">{s.body}</p>
               </div>
             ))}
           </div>
@@ -408,7 +408,7 @@ function Index() {
             <h2 className="mt-5 font-display text-4xl font-medium leading-tight sm:text-5xl">
               Days full of warmth <span className="italic">and small joys.</span>
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-primary-foreground/90">
+            <p className="mt-6 max-w-md text-lg leading-relaxed tracking-wide text-primary-foreground">
               Life here moves at a gentle, human pace — good food, good company, and the simple pleasures that make a day feel full.
             </p>
             <div className="mt-10 grid gap-7 sm:grid-cols-2">
@@ -417,8 +417,8 @@ function Index() {
                   <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/20 text-primary-foreground">
                     <a.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-4 font-display text-lg font-medium">{a.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-primary-foreground/75">{a.body}</p>
+                  <h3 className="mt-4 font-display text-xl font-medium tracking-wide">{a.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed tracking-wide text-primary-foreground">{a.body}</p>
                 </div>
               ))}
             </div>
